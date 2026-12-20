@@ -22,9 +22,9 @@ jobs:
     runs-on: ${{ matrix.os }}-latest
     name:  ${{ matrix.os }}-${{ matrix.mode }}
     steps:
-     - uses: actions/checkout@v5
+     - uses: actions/checkout@v7
      - name: Cache cargo registry
-       uses: actions/cache@v4
+       uses: actions/cache@v6
        with:
          path: ~/.cargo/registry/
          key: cargo-${{ matrix.os }}-${{ hashFiles('**/Cargo.lock') }}
@@ -32,7 +32,7 @@ jobs:
            cargo-${{ matrix.os }}-
      - name: Build
        run: cargo build --verbose ${{ matrix.mode_flag }}
-     - uses: actions/upload-artifact@v4
+     - uses: actions/upload-artifact@v7
        with:
          name: png_inflate-${{ matrix.os }}-${{ matrix.mode }}${{ matrix.exe_suffix }}
          path: target/${{ matrix.mode }}/png_inflate${{ matrix.exe_suffix }}
@@ -51,7 +51,7 @@ jobs:
   check_format:
     runs-on: ubuntu-latest
     steps:
-     - uses: actions/checkout@v5
+     - uses: actions/checkout@v7
      - name: Set filters
        run: |
          git config filter.rustfmt.clean rustfmt
@@ -65,9 +65,9 @@ jobs:
     env:
       SNG: 'arbitrary value'
     steps:
-     - uses: actions/checkout@v5
+     - uses: actions/checkout@v7
      - name: Cache cargo registry
-       uses: actions/cache@v4
+       uses: actions/cache@v6
        with:
          path: ~/.cargo/registry/
          key: cargo-ubuntu-${{ hashFiles('**/Cargo.lock') }}
@@ -78,9 +78,9 @@ jobs:
   check_licenses:
     runs-on: ubuntu-latest
     steps:
-     - uses: actions/checkout@v5
+     - uses: actions/checkout@v7
      - name: Cache cargo registry
-       uses: actions/cache@v4
+       uses: actions/cache@v6
        with:
          path: |
            ~/.cargo/registry/
