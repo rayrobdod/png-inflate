@@ -19,10 +19,7 @@ impl<I: Iterator<Item = u8>> Iterator for Bits<I> {
 	fn next(&mut self) -> Option<bool> {
 		if self.current_byte_read_bits >= 8 {
 			self.current_byte_read_bits = 0;
-			match self.backing.next() {
-				Some(x) => self.current_byte = x,
-				None => return None,
-			}
+			self.current_byte = self.backing.next()?
 		}
 
 		let retval = (self.current_byte & 0x01) != 0;
@@ -48,10 +45,7 @@ impl<I: Iterator<Item = u8>> Bits<I> {
 		let mut retval: u16 = 0;
 		for _ in u4ZeroToRangeIter::new(bit_count) {
 			retval <<= 1;
-			match self.next() {
-				Some(x) => retval += u16::from(x),
-				None => return None,
-			}
+			retval += u16::from(self.next()?)
 		}
 		Some(retval)
 	}
@@ -61,10 +55,7 @@ impl<I: Iterator<Item = u8>> Bits<I> {
 	pub fn read_n_rev(&mut self, bit_count: u4) -> Option<u16> {
 		let mut retval: u16 = 0;
 		for i in u4ZeroToRangeIter::new(bit_count) {
-			match self.next() {
-				Some(x) => retval += u16::from(x) * i.nth_bit(),
-				None => return None,
-			}
+			retval += u16::from(self.next()?) * i.nth_bit()
 		}
 		Some(retval)
 	}

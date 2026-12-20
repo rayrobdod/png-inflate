@@ -53,7 +53,7 @@ impl Header {
 	}
 
 	fn read(val: u16) -> Result<Header, InflateError> {
-		if (val % 31) != 0 {
+		if !val.is_multiple_of(31) {
 			Err(InflateError::ChecksumMismatchHeader)
 		} else {
 			let b1 = ((val >> 8) & 255) as u8;
