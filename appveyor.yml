@@ -10,6 +10,8 @@ environment:
 
 cache:
   - '%USERPROFILE%\.cargo'
+  - 'rustup-init.exe'
+  - 'rustup-init.sh'
 
 install:
 - cmd: 'C:\cygwin64\setup-x86_64.exe --no-admin -q -P sng'
@@ -18,13 +20,17 @@ install:
 - ps: '& $env:SNG -V'
 
 - cmd: |
-    appveyor DownloadFile https://win.rustup.rs/ -FileName rustup-init.exe
+    IF NOT EXIST rustup-init.exe (
+      appveyor DownloadFile https://win.rustup.rs/ -FileName rustup-init.exe
+    )
     rustup-init -y --default-toolchain %CHANNEL% --default-host %TARGET%
     set PATH=%PATH%;%USERPROFILE%\.cargo\bin
 - sh: |
-    curl https://sh.rustup.rs -sSf >rustup.sh
-    chmod +x rustup.sh
-    ./rustup.sh -y --default-toolchain $CHANNEL --default-host $TARGET
+    if test -f rustup-init.sh; then
+      curl https://sh.rustup.rs -sSf >rustup-init.sh
+      chmod +x rustup-init.sh
+    fi
+    ./rustup-init.sh -y --default-toolchain $CHANNEL --default-host $TARGET
     source $HOME/.cargo/env
 - ps: '& cargo -V'
 - ps: '& cargo install -q cargo-license'
