@@ -16,7 +16,7 @@ jobs:
            sng: /usr/bin/sng
          - os: windows
            exe_suffix: .exe
-           sng: C:\tools\cygwin\bin\sng.exe
+           sng: D:\cygwin\bin\sng.exe
     env:
       SNG: ${{ matrix.sng }}
     runs-on: ${{ matrix.os }}-latest
@@ -42,10 +42,9 @@ jobs:
        run: sudo apt-get -yq install sng
      - name: Install test dependencies (Windows)
        if: ${{ matrix.os == 'windows' }}
-       shell: pwsh
-       run: |
-         & choco install Cygwin
-         & C:\tools\cygwin\cygwinsetup.exe --no-admin -q -P sng
+       uses: cygwin/cygwin-install-action@v7
+       with:
+         packages: sng
      - name: Run tests
        run: cargo test --verbose ${{matrix.mode_flag}}
   check_format:
