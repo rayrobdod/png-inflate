@@ -20,7 +20,7 @@ install:
 - ps: '& $env:SNG -V'
 
 - cmd: |
-    IF NOT EXIST rustup-init.exe (      appveyor DownloadFile https://win.rustup.rs/ -FileName rustup-init.exe    )
+    IF NOT EXIST rustup-init.exe ( appveyor DownloadFile https://win.rustup.rs/ -FileName rustup-init.exe )
     rustup-init -y --default-toolchain %CHANNEL% --default-host %TARGET%
     set PATH=%PATH%;%USERPROFILE%\.cargo\bin
 - sh: |
